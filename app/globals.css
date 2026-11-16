@@ -1,8 +1,12 @@
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8f6f0;
+  --foreground: #24352d;
+  --primary: #315b45;
+  --secondary: #e8eee7;
+  --muted: #68756c;
 }
 
 @theme inline {
@@ -12,15 +16,144 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Header and navigation */
+
+header {
+  background: #fffefa;
+  border-bottom: 1px solid #e7e4da;
+}
+
+header > div {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+header a {
+  text-decoration: none;
+  color: var(--foreground);
+}
+
+header > div > a {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+nav a {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  color: var(--primary);
+}
+
+/* Main content */
+
+main {
+  width: 100%;
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  flex: 1;
+}
+
+/* Homepage hero */
+
+main > section:first-child > div:first-child {
+  background: #e8eee7;
+  border-radius: 20px;
+  padding: 80px 64px;
+}
+
+main > section:first-child > div:first-child > p:first-child {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+h1 {
+  max-width: 750px;
+  margin: 24px 0;
+  font-size: clamp(38px, 6vw, 64px);
+  line-height: 1.1;
+  letter-spacing: -2px;
+}
+
+main > section:first-child > div:first-child > p:nth-of-type(2) {
+  max-width: 570px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+main > section:first-child > div:first-child > a {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 14px 24px;
+  background: var(--primary);
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+
+main > section:first-child > div:first-child > a:hover {
+  background: #244633;
+}
+
+/* Introduction section */
+
+main > section:first-child > section {
+  padding: 64px 16px;
+  text-align: center;
+}
+
+main > section:first-child > section h2 {
+  font-size: 30px;
+  margin-bottom: 16px;
+}
+
+main > section:first-child > section p {
+  max-width: 600px;
+  margin: 0 auto;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* Footer */
+
+footer {
+  padding: 24px;
+  background: #24352d;
+  color: #e8eee7;
+  text-align: center;
+  font-size: 14px;
 }
