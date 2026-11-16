@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 const navItems = [
   { href: "/", label: "Home" },
   { href: "/books", label: "Books" },
-  { href: "/top-rated", label: "Top Rated" },
 ];
 
 export default function NavLinks() {

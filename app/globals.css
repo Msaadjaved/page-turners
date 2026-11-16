@@ -157,3 +157,88 @@ footer {
   text-align: center;
   font-size: 14px;
 }
+
+/* Books listing page */
+
+main > div > section:first-child > div:first-child {
+  margin-bottom: 40px;
+}
+
+main > div > section:first-child > div:first-child > p:first-child {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+main > div > section:first-child > div:first-child > p:last-child {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+main > div > section:first-child > div:nth-child(2) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+main > div > section:first-child > div:nth-child(2) article {
+  padding: 28px;
+  background: #fffefa;
+  border: 1px solid #e7e4da;
+  border-radius: 14px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+main > div > section:first-child > div:nth-child(2) article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgb(36 53 45 / 8%);
+}
+
+main > div > section:first-child > div:nth-child(2) article > p:first-child {
+  display: inline-block;
+  padding: 6px 10px;
+  background: var(--secondary);
+  color: var(--primary);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+main > div > section:first-child > div:nth-child(2) article h2 {
+  margin: 18px 0 10px;
+  font-size: 22px;
+}
+
+main > div > section:first-child > div:nth-child(2) article > p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+main > div > section:first-child > div:nth-child(2) article a {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+main > div > section:first-child > div:nth-child(2) article a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  main > div > section:first-child > div:nth-child(2) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  main > div > section:first-child > div:nth-child(2) {
+    grid-template-columns: 1fr;
+  }
+
+  main > div > section:first-child > div:first-child {
+    margin-bottom: 28px;
+  }
+}
