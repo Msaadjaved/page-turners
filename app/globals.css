@@ -171,7 +171,7 @@ main > div > section:first-child > div:first-child > p:first-child {
   letter-spacing: 3px;
 }
 
-main > div > section:first-child > div:first-child > p:last-child {
+main > div > section:first-child > div:first-child > p:nth-of-type(2) {
   color: var(--muted);
   line-height: 1.8;
 }
@@ -241,4 +241,96 @@ main > div > section:first-child > div:nth-child(2) article a:hover {
   main > div > section:first-child > div:first-child {
     margin-bottom: 28px;
   }
+}
+
+/* Genre filter, loading / error / empty states */
+
+.filter {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.filter label,
+.reviews label {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+select,
+input,
+textarea {
+  padding: 10px 12px;
+  background: #fffefa;
+  border: 1px solid #d6d2c4;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.state-message {
+  grid-column: 1 / -1;
+  padding: 40px 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+.state-error {
+  color: #b42318;
+}
+
+main button {
+  padding: 10px 18px;
+  background: var(--primary);
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+main button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Reviews on the book page */
+
+.reviews {
+  margin-top: 48px;
+}
+
+.reviews ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.reviews li {
+  padding: 20px;
+  background: #fffefa;
+  border: 1px solid #e7e4da;
+  border-radius: 14px;
+}
+
+.reviews li p {
+  margin: 0 0 8px;
+}
+
+.review-meta {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.reviews form {
+  margin-top: 32px;
+  display: grid;
+  gap: 8px;
+  max-width: 520px;
+}
+
+.reviews form button {
+  justify-self: start;
+  margin-top: 8px;
 }
