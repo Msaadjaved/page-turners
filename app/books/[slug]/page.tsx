@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getBookBySlug } from "@/data/books";
+import ReviewSection from "@/components/review-section";
 
 type BookPageProps = {
   params: Promise<{
@@ -56,6 +57,8 @@ export default async function BookDetailPage({
           <p>{book.summary}</p>
         </section>
       </div>
+
+      <ReviewSection slug={book.slug} />
     </article>
   );
 }
