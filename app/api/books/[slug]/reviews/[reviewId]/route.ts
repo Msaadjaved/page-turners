@@ -1,6 +1,6 @@
 import { revalidatePath } from "next/cache";
 import type { NextRequest } from "next/server";
-import { getBookBySlug } from "@/data/books";
+import { getBook } from "@/lib/books";
 import { jsonError, serverError } from "@/lib/http";
 import { deleteReview, isValidSlug, parseId } from "@/lib/reviews";
 
@@ -14,10 +14,9 @@ export async function DELETE(_request: NextRequest, ctx: Context) {
     return jsonError(400, "The slug or the review id is not valid");
   }
 
-  const book = getBookBySlug(slug);
-  if (!book) return jsonError(404, "Book not found");
-
   try {
+    const book = await getBook(slug);
+    if (!book) return jsonError(404, "Book not found");
     if (!(await deleteReview(book.id, id))) return jsonError(404, "Review not found");
     revalidatePath("/books");
     return new Response(null, { status: 204 });

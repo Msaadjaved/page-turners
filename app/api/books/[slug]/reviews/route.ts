@@ -1,6 +1,6 @@
 import { revalidatePath } from "next/cache";
 import type { NextRequest } from "next/server";
-import { getBookBySlug } from "@/data/books";
+import { getBook } from "@/lib/books";
 import { jsonError, readJson, serverError } from "@/lib/http";
 import { createReview, getReviews, isValidSlug } from "@/lib/reviews";
 import { validateReviewInput } from "@/lib/validate";
@@ -12,10 +12,9 @@ export async function GET(_request: NextRequest, ctx: Context) {
   const { slug } = await ctx.params;
   if (!isValidSlug(slug)) return jsonError(400, "The slug is not valid");
 
-  const book = getBookBySlug(slug);
-  if (!book) return jsonError(404, "Book not found");
-
   try {
+    const book = await getBook(slug);
+    if (!book) return jsonError(404, "Book not found");
     return Response.json(await getReviews(book.id));
   } catch (err) {
     return serverError(err);
@@ -34,11 +33,13 @@ export async function POST(request: NextRequest, ctx: Context) {
   const result = validateReviewInput(parsed.body);
   if (!result.ok) return jsonError(422, "Invalid review", result.fields);
 
-  const book = getBookBySlug(slug);
-  if (!book) return jsonError(404, "Book not found");
-
   try {
+    const book = await getBook(slug);
+    if (!book) return jsonError(404, "Book not found");
+
+    // undefined: the book was deleted between the two queries
     const review = await createReview(book.id, result.data);
+    if (!review) return jsonError(404, "Book not found");
     revalidatePath("/books");
     return Response.json(review, {
       status: 201,
