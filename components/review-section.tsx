@@ -88,6 +88,27 @@ function ReviewItem({
 }) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [helpful, setHelpful] = useState(review.helpful);
+  const [helpfulPending, setHelpfulPending] = useState(false);
+
+  // POST /api/books/[slug]/reviews/[reviewId]/helpful: the database adds one,
+  // the button shows the count sent back by the server
+  async function markHelpful() {
+    setHelpfulPending(true);
+    setError(null);
+    try {
+      const res = await fetch(`/api/books/${slug}/reviews/${review.id}/helpful`, {
+        method: "POST",
+      });
+      const body: Review & ApiError = await res.json().catch(() => ({}));
+      if (res.ok) setHelpful(body.helpful);
+      else setError(body.error ?? `The API answered ${res.status}`);
+    } catch {
+      setError("Network error");
+    } finally {
+      setHelpfulPending(false);
+    }
+  }
 
   // DELETE /api/books/[slug]/reviews/[reviewId]
   async function remove() {
@@ -117,9 +138,19 @@ function ReviewItem({
       </p>
       <p>{review.comment}</p>
       <p className="review-meta">{new Date(review.createdAt).toLocaleDateString("en-GB")}</p>
-      <button type="button" onClick={remove} disabled={pending}>
-        {pending ? "Deleting..." : "Delete"}
-      </button>
+      <div className="review-actions">
+        <button
+          type="button"
+          onClick={markHelpful}
+          disabled={helpfulPending}
+          className="button-secondary"
+        >
+          👍 Helpful ({helpful})
+        </button>
+        <button type="button" onClick={remove} disabled={pending}>
+          {pending ? "Deleting..." : "Delete"}
+        </button>
+      </div>
       {error && (
         <p role="alert" className="state-error">
           {error}

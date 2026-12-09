@@ -2,9 +2,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getBookBySlug } from "@/data/books";
+import { getBook } from "@/lib/books";
 import ReviewSection from "@/components/review-section";
 
+// SSR (ƒ): rendered on each request, from the database. No loading.tsx wraps
+// this page (the list's loading state is in the route group (list)), so an
+// unknown slug answers a real 404, not a 200.
 type BookPageProps = {
   params: Promise<{
     slug: string;
@@ -15,7 +18,7 @@ export async function generateMetadata({
   params,
 }: BookPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const book = getBookBySlug(slug);
+  const book = await getBook(slug);
 
   if (!book) {
     return {
@@ -33,7 +36,7 @@ export default async function BookDetailPage({
   params,
 }: BookPageProps) {
   const { slug } = await params;
-  const book = getBookBySlug(slug);
+  const book = await getBook(slug);
 
   if (!book) {
     notFound();
@@ -51,6 +54,10 @@ export default async function BookDetailPage({
         <p>By {book.author}</p>
 
         <p>Published in {book.year}</p>
+
+        <Link href={`/books/${book.slug}/edit`} className="edit-link">
+          Edit this book
+        </Link>
 
         <section>
           <h2>About this book</h2>

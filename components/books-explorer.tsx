@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { BookWithRating } from "@/lib/reviews";
 
-const GENRES = ["Classic", "Fantasy", "Mystery", "Romance", "Science Fiction"];
+// The genres of the sample data. A genre added with a new book joins the list
+// as soon as the full list ("All genres") is loaded.
+const START_GENRES = ["Classic", "Fantasy", "Mystery", "Romance", "Science Fiction"];
 
 type State =
   | { status: "loading" }
@@ -17,6 +19,7 @@ export default function BooksExplorer() {
   const [genre, setGenre] = useState("");
   const [state, setState] = useState<State>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
+  const [genres, setGenres] = useState(START_GENRES);
 
   useEffect(() => {
     // Ignore the answer of an older request if the genre changed meanwhile
@@ -32,7 +35,10 @@ export default function BooksExplorer() {
           throw new Error(body.error ?? `The API answered ${res.status}`);
         }
         const books: BookWithRating[] = await res.json();
-        if (!ignore) setState({ status: "done", books });
+        if (!ignore) {
+          setState({ status: "done", books });
+          if (!genre) setGenres([...new Set([...START_GENRES, ...books.map((b) => b.genre)])].sort());
+        }
       } catch (err) {
         if (!ignore) {
           setState({
@@ -59,7 +65,7 @@ export default function BooksExplorer() {
           <label htmlFor="genre">Genre</label>
           <select id="genre" value={genre} onChange={(e) => setGenre(e.target.value)}>
             <option value="">All genres</option>
-            {GENRES.map((g) => (
+            {genres.map((g) => (
               <option key={g}>{g}</option>
             ))}
           </select>

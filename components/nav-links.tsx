@@ -7,6 +7,8 @@ import { usePathname } from "next/navigation";
 const navItems = [
   { href: "/", label: "Home" },
   { href: "/books", label: "Books" },
+  { href: "/top-rated", label: "Top rated" },
+  { href: "/books/new", label: "Add a book" },
 ];
 
 export default function NavLinks() {
@@ -19,7 +21,7 @@ export default function NavLinks() {
           item.href === "/"
             ? pathname === "/"
             : pathname === item.href ||
-              pathname.startsWith(`${item.href}/`);
+              (pathname.startsWith(`${item.href}/`) && pathname !== "/books/new");
 
         return (
           <Link

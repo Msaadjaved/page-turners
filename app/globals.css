@@ -334,3 +334,117 @@ main button:disabled {
   justify-self: start;
   margin-top: 8px;
 }
+
+/* Milestone 3: edit link, book form, delete zone, ranking */
+
+.edit-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.form-page {
+  max-width: 640px;
+}
+
+.form-page > a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.book-form {
+  display: grid;
+  gap: 8px;
+}
+
+.book-form label {
+  margin-top: 8px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.book-form button {
+  justify-self: start;
+  margin-top: 12px;
+}
+
+.review-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+main button.button-secondary {
+  background: var(--secondary);
+  color: var(--primary);
+}
+
+main button.button-danger {
+  background: #b42318;
+}
+
+.danger-zone {
+  margin-top: 48px;
+  padding: 20px;
+  border: 1px solid #f0c8c4;
+  border-radius: 14px;
+}
+
+.danger-zone h2 {
+  margin: 0 0 4px;
+  color: #b42318;
+  font-size: 18px;
+}
+
+.danger-zone p {
+  color: var(--muted);
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.ranking ol {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.ranking li {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 20px;
+  background: #fffefa;
+  border: 1px solid #e7e4da;
+  border-radius: 14px;
+}
+
+.ranking li a {
+  color: var(--foreground);
+  font-size: 20px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ranking li a:hover {
+  text-decoration: underline;
+}
+
+.ranking li p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.rank {
+  color: var(--primary);
+  font-size: 28px;
+  font-weight: 800;
+}
