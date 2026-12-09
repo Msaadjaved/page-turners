@@ -1,0 +1,16 @@
+# PostgreSQL for Page Turners: docker compose up -d
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: page_turners
+    ports:
+      # Port 5434 on this computer: 5432 and 5433 may already be used by other projects
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

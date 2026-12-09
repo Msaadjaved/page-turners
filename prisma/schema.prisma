@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Book {
+  id        Int      @id @default(autoincrement())
+  title     String
+  // The slug is in the URL (/books/the-hobbit): two books cannot share it
+  slug      String   @unique
+  author    String
+  genre     String
+  year      Int
+  summary   String
+  createdAt DateTime @default(now())
+  reviews   Review[]
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  reviewer  String
+  rating    Int // 1 to 5
+  comment   String
+  // How many readers found this review helpful: always written with increment
+  helpful   Int      @default(0)
+  createdAt DateTime @default(now())
+  bookId    Int
+  // A review has no meaning without its book: deleting a book deletes its reviews
+  book      Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@index([bookId])
+}

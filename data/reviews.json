@@ -1,6 +1,0 @@
-[
-  { "id": 1, "bookId": 1, "reviewer": "Amina", "rating": 5, "comment": "A cozy adventure that I reread every winter.", "createdAt": "2026-11-10T18:30:00.000Z" },
-  { "id": 2, "bookId": 1, "reviewer": "Lucas", "rating": 4, "comment": "Great pacing, and Gollum's scene is unforgettable.", "createdAt": "2026-11-11T09:15:00.000Z" },
-  { "id": 3, "bookId": 2, "reviewer": "Sofia", "rating": 5, "comment": "Terrifying because it still feels relevant today.", "createdAt": "2026-11-12T20:00:00.000Z" },
-  { "id": 4, "bookId": 5, "reviewer": "Karim", "rating": 4, "comment": "Dense world-building but absolutely worth the effort.", "createdAt": "2026-11-13T14:45:00.000Z" }
-]
